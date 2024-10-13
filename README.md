@@ -1,1 +1,0 @@
-# LNNet-RUL-for-Vehicle-Power-Battery
