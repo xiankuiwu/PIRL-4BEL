@@ -14,6 +14,7 @@ By [Xiankui Wu](https://scholar.google.com.hk/citations?hl=zh-CN&user=S4APvPAAAA
 
 
 #### 🚀 [Applying Neural Network to Health Estimation and Lifetime Prediction of Lithium-ion Batteries](https://ieeexplore.ieee.org/abstract/document/10672538)
+```  
 @article{li2024applying,
   title={Applying Neural Network to Health Estimation and Lifetime Prediction of Lithium-ion Batteries},
   author={Li, Penghua and Wu, Xiankui and Grosu, Radu and Hou, Jie and Ilolov, Mamadsho and Xiang, Sheng},
@@ -21,7 +22,7 @@ By [Xiankui Wu](https://scholar.google.com.hk/citations?hl=zh-CN&user=S4APvPAAAA
   year={2024},
   publisher={IEEE}
 }
-
+```  
 
 ## Data
 
