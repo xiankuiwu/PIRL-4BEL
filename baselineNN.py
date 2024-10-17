@@ -176,8 +176,8 @@ class ASTLSTM(nn.Module):
 
         self.lstm = nn.LSTM(input_dim, hidden_dim, num_layers, batch_first=True)
 
-        self.ph_kernel = nn.Parameter(torch.zeros(hidden_dim))  # 初始化为0
-        self.st_kernel = nn.Parameter(torch.zeros(hidden_dim))  # 初始化为0
+        self.ph_kernel = nn.Parameter(torch.zeros(hidden_dim))  
+        self.st_kernel = nn.Parameter(torch.zeros(hidden_dim))  
 
         self.fc = nn.Linear(hidden_dim, output_dim)
 
