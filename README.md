@@ -38,7 +38,7 @@ methods for on-road vehicles**](https://www.sciencedirect.com/science/article/pi
  Download the [**battery datasets**](https://www.sciencedirect.com/science/article/pii/S0306261923003185) and put them in the 'data' folder.
 
 
-### 🚀 Test
+### 🚀 Training and Testing
   
 ```  
 python -m notebook baseline.ipynb
