@@ -40,7 +40,9 @@ methods for on-road vehicles**](https://www.sciencedirect.com/science/article/pi
 
 ### 🚀 Test
   
-
+```  
+python -m notebook baseline.ipynb
+```  
 
 ```  
 python -m notebook LNNet-RULv2.ipynb
