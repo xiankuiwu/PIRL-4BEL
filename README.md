@@ -2,31 +2,16 @@
 
 **Physics-Informed Deep Reinforcement Learning for Life-Extending Fast Charging of Vehicle Lithium-Ion Batteries**
 
-By [Xiankui Wu](https://scholar.google.com.hk/citations?hl=zh-CN&user=S4APvPAAAAAJ). If you use this code, please cite the related work it builds on.
+By [Xiankui Wu](https://scholar.google.com.hk/citations?hl=zh-CN&user=S4APvPAAAAAJ). If you use this code, please cite the manuscript (below) and the related work it builds on.
 
 ```bibtex
-@article{wu2025ldnet,
-  title={LDNet-RUL: lightweight deformable neural network for remaining useful life prognostics of lithium-ion batteries},
-  author={Wu, Xiankui and Li, Penghua and Deng, Zhongwei and Liu, Zhitao and Kurboniyon, Mekhrdod S and Xiang, Sheng and Yin, Gang},
-  journal={IEEE Transactions on Power Electronics},
-  volume={40},
-  number={9},
-  pages={13514--13528},
-  year={2025},
-  publisher={IEEE}
-}
-```
-
-```bibtex
-@article{li2024applying,
-  title={Applying neural network to health estimation and lifetime prediction of lithium-ion batteries},
-  author={Li, Penghua and Wu, Xiankui and Grosu, Radu and Hou, Jie and Ilolov, Mamadsho and Xiang, Sheng},
-  journal={IEEE Transactions on Transportation Electrification},
-  volume={11},
-  number={1},
-  pages={4224--4248},
-  year={2024},
-  publisher={IEEE}
+@article{wu2026pirl,
+  title   = {Physics-Informed Deep Reinforcement Learning for Life-Extending Fast Charging
+             of Vehicle Lithium-Ion Batteries},
+  author  = {Wu, Xiankui and ...},
+  journal = {IEEE Transactions on Industrial Electronics},
+  year    = {2026},
+  note    = {Manuscript; volume/pages to be completed on acceptance}
 }
 ```
 
@@ -59,33 +44,37 @@ all produced by the notebook itself.
 
 The 2.4 % gap is deliberate content, not a defect to be tuned away: the optimum of the problem lies on the
 deadline constraint, the empirical ceiling is a constant-margin rule, and a per-pack oracle recovers only
-0.01 % of it. See the main text §VII and Supplementary Sections S-II / S-III.
+0.008 % of it. See §VII of the manuscript.
 
 ---
 
 ## 2. Repository layout
 
 ```
-PIRL-4BEL/
+PRL-4BEL/
 ├── Physics-Informed Deep Reinforcement Learning ... .ipynb   # the paper, executable
 ├── README.md
-├── figstyle.py                 # figure design system (palette, panel tags, save() at 600 dpi)
-├── figs_twin.py                # Fig. 1  fleet capacity, Fig. 3  ageing law
-├── figs_twin2.py               # Fig. 2  digital-twin fidelity
-├── figs_policy.py              # Fig. 4  policy behaviour
-├── figs_stats.py               # Fig. 5  paired statistics
-├── figs_ceiling.py             # Fig. 6  ceiling / tilt / oracle margin
-├── figs_si.py                  # Figs. S1–S3
-├── cache/                      # generated: pickles, npz, actor checkpoint
+├── figstyle.py                 # design system (palette, panel tags, save() -> PNG + PDF)
+├── figs_fleet_twin.py          # Fig. 1  fleet fade, one ageing clock, twin fidelity (6 panels)
+├── figs_ageing.py              # Fig. 2  ageing law: surface, isotherms, fleet position
+├── figs_policy.py              # Fig. 3  one charge at every SOH, 8 panels
+├── figs_stats.py               # Fig. 4  per-pack comparison, 8 panels
+├── figs_ceiling.py             # Fig. 5  ceiling / tilt / oracle margin
+├── figs_si.py                  # Figs. S1, S2, S3  (model order, ablations, robustness)
+├── SI_Experiments.ipynb        # Figs. S4-S7 + Tables S-I, S-III
+│                               #   fleet audit, thermal identifiability, ageing LOO, seeds
+├── tools/
+│   └── sync_fig_cells.py       # regenerates the Fig. 1 and Fig. 5 notebook cells from their scripts,
+│                               #   patches the rest of §21, then proves every PNG is byte-identical
+├── cache/                      # caches the figure scripts read (no vehicles.pkl: §2 rebuilds it)
 ├── results/
 │   ├── *.csv, *.json           # every table and the headline numbers
-│   ├── figures/                # legacy artwork (superseded)
-│   └── figures_v2/             # camera-ready PNGs, 600 dpi, 7.16 in double column
+│   ├── figures_v2/             # Figs. 1-5 and S1-S3: 600 dpi PNG + vector PDF
+│   └── figures_si/             # Figs. S4-S7: 600 dpi PNG + vector PDF
 └── manuscript/
-    ├── TIE_PIRL_FastCharging.tex        # main text (6 figures, 9 tables)
-    ├── TIE_PIRL_Supplementary.tex       # SI (Tables S-I…S-IV, Figs. S1–S3)
-    ├── figures/                         # files referenced by \graphicspath
-    └── build/, build_si/
+    ├── TIE_PIRL_FastCharging.tex/.pdf    # main text (5 figures, 10 tables)
+    ├── TIE_PIRL_Supplementary.tex/.pdf   # SI (Tables S-I…S-VII, Figs. S1–S7)
+    └── figures/                          # what \graphicspath points at
 ```
 
 ---
@@ -101,7 +90,7 @@ Tested on Windows 10/11, CPU only, in a conda environment (`D:\anoconda\envs\Bat
 | pandas | 2.2.3 | session tables, CSVs |
 | scipy | 1.13.1 | `least_squares` (ECM), `minimize` (profiles), `PchipInterpolator` (OCV) |
 | torch | 2.5.1 | actor / critic, CPU only |
-| matplotlib | 3.9.2 | all artwork (600 dpi) |
+| matplotlib | 3.9.2 | all artwork: 600 dpi PNG + vector PDF |
 | jupyter | any recent | to run the notebook |
 | MiKTeX / TeX Live | IEEEtran class | optional, to rebuild the PDF |
 
@@ -147,14 +136,17 @@ Required columns (names are used verbatim, `§2` of the notebook):
 | `max_temperature (℃)` | °C | pack maximum |
 | `min_temperature (℃)` | °C | pack minimum |
 
-Then edit **§1** of the notebook:
+Then tell **§1** where the logs are. `ROOT` is resolved from the folder the notebook is run in, so only the
+data path has to be given — either by editing `DATA`, or from the environment without touching the notebook:
 
-```python
-ROOT = Path(r'<repo-root>')
-DATA = Path(r'<your-data-dir>')      # folder holding #1.csv … #20.csv
+```bash
+set PIRL_DATA=D:\path\to\logs        # Windows
+export PIRL_DATA=/path/to/logs       # Linux / macOS
 ```
 
-Everything downstream is cached in `cache/`; delete a cache file to force recomputation.
+Everything downstream is cached in `cache/`. This pack ships the caches the figure scripts need
+(`v2_*.npz`, `v2_actor_s0.pt`, `state_a.pkl`, `events_capacity.pkl`, …) but **not** `vehicles.pkl`, the
+450 MB parsed log; §2 rebuilds it from the CSVs in about three minutes.
 
 ---
 
@@ -203,7 +195,7 @@ stress-tested; no stage reads a result from a previous paper.
 | 17 | Where the safety envelope binds | `table_physics_ablation.csv` |
 | 18 | The evidence, on one page | `headline.json` (partial) |
 | 20 | What the physics is actually buying (vanilla ablation) | `table_ablation.csv` |
-| 21 | Camera-ready figure system (main + SI) | `results/figures_v2/*.png` + `manifest.json` |
+| 21 | Camera-ready figure system | `results/figures_v2/*.png` and `*.pdf`, `manifest.json` |
 | 22 | Artefact export | `headline.json`, full file listing |
 
 ---
@@ -308,7 +300,7 @@ same kernel. If you want a script, extract the cells you need (`§1–§8` for s
 import numpy as np
 
 # §8 entry point: ctrl(env) -> fraction of the admissible current, shape (B,)
-df = rollout(greedy_ctrl(1.10), tau_min=45, B=256, seed=2024)
+df = rollout(greedy_ctrl(1.12), tau_min=45, B=256, seed=2024)
 
 print(df.damage_mAh.mean())      # ~25.8 mAh on the 256-pack reporting fleet
 print(100 * df.reached.mean())   # completion [%]
@@ -316,7 +308,7 @@ print(df.peakT.mean(), df.peakV.max())
 ```
 
 Available controllers: `cc_ctrl(1.0)`, `mscc_ctrl([(0.5, 1.2), (0.65, 0.9), (0.8, 0.6)])`,
-`boost_ctrl(2.0, 0.7, 0.5)`, `cp_ctrl(55)`, `greedy_ctrl(1.10)`, `cc_once_ctrl(1.0)`,
+`boost_ctrl(2.0, 0.7, 0.5)`, `cp_ctrl(55)`, `greedy_ctrl(1.12)`, `cc_once_ctrl(1.0)`,
 `taper_ctrl(...)`, and `rl_ctrl(agent)` for a learned one.
 
 ### 9.2 Step the simulator yourself
@@ -372,43 +364,49 @@ cc_cv_damage(1.0)                       # reference: 1C CC–CV 20→80 %, norma
 
 ## 10. Figures
 
-`figstyle.py` is the single design system: 7.16 in double-column width, 600 dpi, one palette, panel tags
-inside the axes, no grid, no in-plot titles. Every script resolves paths from its own directory, writes PNG
-and reports its measured width.
+`figstyle.py` is the single design system: 7.16 in double-column width, one palette, panel tags inside
+the axes, no grid, no in-plot titles. `fs.save()` writes every figure twice — a 600 dpi PNG, which is what
+the notebook-versus-script byte check compares and what goes into slides, and a vector PDF, which is what
+the manuscript includes. Both `.tex` files name the artwork without an extension and declare
+`\DeclareGraphicsExtensions{.pdf,.png,.jpg}`, so the vector copy wins; the declaration is not optional,
+because MiKTeX would otherwise pick the PNG sitting next to it. The PDF is also what keeps 7 pt labels
+crisp at print resolution.
 
 ```bash
-python figs_si.py        # Figs. S1–S3   (pure table reads, ~5 s)
-python figs_stats.py     # Fig. 5   fig13_statistics.png
-python figs_policy.py    # Fig. 4   fig10_policy.png   (needs cache/v2_traj.npz)
-python figs_twin2.py     # Fig. 2   fig03_twin.png     (needs cache/v2_fit.npz)
-python figs_ceiling.py   # Fig. 6   fig16_ceiling.png  (needs cache/v2_margin.npz)
+python figs_fleet_twin.py   # Fig. 1   fig01_fleet_twin.png   (needs cache/v2_fit.npz)
+python figs_ageing.py       # Fig. 2   fig07_ageing.png       (needs cache/ageing.npz)
+python figs_policy.py       # Fig. 3   fig10_policy.png       (needs cache/v2_traj.npz, scipy)
+python figs_stats.py        # Fig. 4   fig13_statistics.png   (needs cache/v2_traj.npz)
+python figs_ceiling.py      # Fig. 5   fig16_ceiling.png      (needs cache/v2_margin.npz)
+python figs_si.py           # Figs. S1-S3  figS1_order / figS2_ablation / figS3_robustness
 ```
 
 The `cache/v2_*.npz` files those scripts read are produced by **§21** of the notebook, which is the canonical
-path and draws all nine figures in one pass:
+path and draws every figure in one pass:
 
 | § | Produces |
 |---|---|
-| 21.1 | design system, `save()` at 600 dpi |
+| 21.1 | design system; `figsave()` writes a 600 dpi PNG and a matching PDF |
 | 21.2 | `cache/v2_traj.npz` — 5 protocols × 256 packs, per-step trajectories (set `REBUILD_TRAJ = True` to re-simulate; needs §8 and §20) |
-| 21.4 | `cache/v2_fit.npz` — ECM refit on 60 held-out sessions, recomputed automatically if absent |
-| 21.8 | `cache/v2_margin.npz` — margin ladder of the greedy rule, one rollout per margin |
+| 21.3 | Fig. 1 `fig01_fleet_twin.png`; `cache/v2_fit.npz` — ECM refit on 60 held-out sessions, recomputed automatically if absent |
+| 21.4 | nothing — the circuit sketch that opens the twin half of Fig. 1 is drawn by hand |
+| 21.5 | Fig. 2 `fig07_ageing.png` — the ageing-rate surface and the fleet inside it |
+| 21.6 | Fig. 3 `fig10_policy.png` — one charge at every state of health |
+| 21.7 | Fig. 4 `fig13_statistics.png` — per-pack comparison, forest, budgets, fairness |
+| 21.8 | Fig. 5 `fig16_ceiling.png`; `cache/v2_margin.npz` — margin ladder of the greedy rule, one rollout per margin |
+| 21.9 | the remaining panels of the figure set, drawn from the same design system |
 | 21.10 | `results/figures_v2/manifest.json` |
 
-`results/figures_v2/manifest.json` records, for each file, the panel tag, the width, the audience
-(main / SI) and the claim it carries.
+`results/figures_v2/manifest.json` records, for each file, the panel tag, the width, the vector copy's size
+and the claim it carries.
 
-| Figure | Claim | Audience |
-|---|---|---|
-| Fig. 1 `fig02_capacity` | fleet fade on two clocks; fade-rate dispersion | main |
-| Fig. 2 `fig03_twin` | twin fidelity: circuit, fit, parity, per-vehicle V-RMSE | main |
-| Fig. 3 `fig07_ageing` | ageing-rate surface and the fleet inside it | main |
-| Fig. 4 `fig10_policy` | policy behaviour, thermal margin, damage at equal charge | main |
-| Fig. 5 `fig13_statistics` | paired forest, budgets, per-pack, fairness | main |
-| Fig. 6 `fig16_ceiling` | the ceiling: tilt, margin, per-pack oracle | main |
-| Fig. S1 `figS1_order` | RC order selection | SI |
-| Fig. S2 `figS2_ablation` | reward and envelope ablations | SI |
-| Fig. S3 `figS3_robustness` | OOD, parameter uncertainty, sensitivity | SI |
+| Figure | Claim |
+|---|---|
+| Fig. 1 `fig01_fleet_twin` | fleet fade against throughput; throughput and calendar age are one clock; fade-rate dispersion; twin fidelity (one session, parity, per-vehicle V-RMSE) |
+| Fig. 2 `fig07_ageing` | ageing-rate surface and the fleet inside it |
+| Fig. 3 `fig10_policy` | one charge at every state of health: command, margin, deadline, loss rate, damage, SOH dependence, life projection |
+| Fig. 4 `fig13_statistics` | per-pack loss against three references (colour = charge delivered), their ECDFs, the nine-protocol ranking, the budget sweep, the fairness plane, and the slack that sizes the gain |
+| Fig. 5 `fig16_ceiling` | the ceiling: tilt (run twice, each normalised to its own zero-tilt loss), margin with its 1.10–1.12 plateau, per-pack regret |
 
 ---
 
@@ -420,12 +418,12 @@ path and draws all nine figures in one pass:
 | `results/table_main_comparison.csv` | 7 protocols × 4 budgets × 3 seeds, 256 packs |
 | `results/table_statistics.csv` | paired gain, CI, win rate, sign-test p |
 | `results/table_headroom.csv` | load-tilt scan (the zero-headroom result) |
-| `results/table_tuning.csv` | tuned-rule family (ceiling probe, SI) |
+| `results/table_tuning.csv` | tuned-rule family: the margin that plateaus at 1.10–1.12 |
 | `results/table_model_order.json` | `n = 1…4` comparison, AIC/BIC |
 | `results/table_ablation.csv` | reward ablation (unrestricted action space) |
 | `results/table_envelope.csv`, `table_ood.csv`, `table_uncertainty.csv`, `table_sensitivity.csv` | ablations and robustness |
 | `results/table_generalisation.csv` | ambient / SOH / hot-start without retraining |
-| `results/figures_v2/*.png` | camera-ready artwork + `manifest.json` |
+| `results/figures_v2/*.png`, `*.pdf` | camera-ready artwork, raster and vector, + `manifest.json` |
 
 `§22` prints the complete list after every run, so a missing artefact is visible immediately.
 
@@ -439,7 +437,8 @@ path and draws all nine figures in one pass:
 * **Weights.** The notebook keeps no checkpoints; the reported actor (seed 0) is persisted to
   `cache/v2_actor_s0.pt` so that the behaviour figure and external users can load it without retraining.
   To regenerate it from scratch: run §20, then `torch.save(AGENTS[0].pi.state_dict(), 'cache/v2_actor_s0.pt')`.
-* **Cache.** `cache/vehicles.pkl` (450 MB) holds the parsed logs. Delete it to re-parse; delete
+* **Cache.** `cache/vehicles.pkl` (450 MB) holds the parsed logs and is **not** part of this pack — the
+  first run of §2 rebuilds it from the CSVs in under three minutes. Delete it again to re-parse; delete
   `cache/ecm.npz|thermal.npz|ageing.npz` to re-identify; delete `cache/v2_*.npz|pt` to re-train and
   re-simulate the figures.
 * **Config hash.** Printed in §1; quote it when reporting a run.
@@ -456,9 +455,10 @@ path and draws all nine figures in one pass:
 | Data import takes ~3 min every run | `cache/vehicles.pkl` is missing or was deleted |
 | `AttributeError: module 'numpy' has no attribute 'trapz'` | numpy ≥ 2.0; the notebook already shims this, keep the shim |
 | Training stalls at `κ = 0` and completion looks fine | expected on the one-sided boundary; see Supplementary S-III |
-| A figure script fails on `AGENTS` | run `figs_data.py` first, or execute notebook §21 which caches the trajectories |
+| A figure script fails on `AGENTS` | run notebook §20 (training) then §21, which caches the trajectories and the actor |
 | Very slow training | check `torch.get_num_threads()`; on Windows, more than physical cores hurts |
-| `pdflatex` cannot find `fig02_capacity.png` | copy `results/figures_v2/*.png` into `manuscript/figures/` |
+| `pdflatex` cannot find `fig01_fleet_twin.png` | copy `results/figures_v2/*.png` **and** `*.pdf` into `manuscript/figures/` |
+| The PDF still embeds the raster | `\DeclareGraphicsExtensions{.pdf,.png,.jpg}` must be declared after `graphicx`; MiKTeX prefers the PNG otherwise |
 | PDF not overwriting | the file is open in a viewer; close it or compile into `build/` |
 
 ---
