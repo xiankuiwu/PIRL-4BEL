@@ -2,16 +2,31 @@
 
 **Physics-Informed Deep Reinforcement Learning for Life-Extending Fast Charging of Vehicle Lithium-Ion Batteries**
 
-By [Xiankui Wu](https://scholar.google.com.hk/citations?hl=zh-CN&user=S4APvPAAAAAJ). If you use this code, please cite the manuscript (below) and the related work it builds on.
+By [Xiankui Wu](https://scholar.google.com.hk/citations?hl=zh-CN&user=S4APvPAAAAAJ). If you use this code, please cite the related work it builds on.
 
 ```bibtex
-@article{wu2026pirl,
-  title   = {Physics-Informed Deep Reinforcement Learning for Life-Extending Fast Charging
-             of Vehicle Lithium-Ion Batteries},
-  author  = {Wu, Xiankui and ...},
-  journal = {IEEE Transactions on Industrial Electronics},
-  year    = {2026},
-  note    = {Manuscript; volume/pages to be completed on acceptance}
+@article{wu2025ldnet,
+  title={LDNet-RUL: lightweight deformable neural network for remaining useful life prognostics of lithium-ion batteries},
+  author={Wu, Xiankui and Li, Penghua and Deng, Zhongwei and Liu, Zhitao and Kurboniyon, Mekhrdod S and Xiang, Sheng and Yin, Gang},
+  journal={IEEE Transactions on Power Electronics},
+  volume={40},
+  number={9},
+  pages={13514--13528},
+  year={2025},
+  publisher={IEEE}
+}
+```
+
+```bibtex
+@article{li2024applying,
+  title={Applying neural network to health estimation and lifetime prediction of lithium-ion batteries},
+  author={Li, Penghua and Wu, Xiankui and Grosu, Radu and Hou, Jie and Ilolov, Mamadsho and Xiang, Sheng},
+  journal={IEEE Transactions on Transportation Electrification},
+  volume={11},
+  number={1},
+  pages={4224--4248},
+  year={2024},
+  publisher={IEEE}
 }
 ```
 
