@@ -63,9 +63,6 @@ PRL-4BEL1/
 ├── pirl_twin_and_sim.py                                      # Stage I: Leak-free twin identification
 ├── pirl_control_and_validation.py                            # Stage II-III: PI-DPG, baselines, SPMeT & EKF
 ├── run_full_pipeline.py                                      # End-to-end master experiment runner
-├── figs_arch.py                                              # Renders Fig. 1 Stage I-III architecture schematic
-├── generate_all_figures.py                                   # Generates all 12 vector PDF + 600-dpi PNG data figures
-├── figstyle.py                                               # Publication figure styling system
 ├── cache/                                                    # Identified twin parameters, actor weights & trajectories
 └── results/
     ├── headline.json                                         
@@ -85,7 +82,6 @@ Open `PIRL-4BEL.ipynb` in Jupyter Notebook / JupyterLab. Pre-computed caches (`c
 Point `PIRL_DATA` to the directory containing `#1.csv ... #20.csv` and run:
 ```bash
 python run_full_pipeline.py
-python generate_all_figures.py
 ```
 
 ### Requirements
