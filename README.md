@@ -91,3 +91,21 @@ python generate_all_figures.py
 ### Requirements
 - Python >= 3.9, NumPy >= 2.0, Pandas >= 2.2, SciPy >= 1.13, PyTorch >= 2.5 (CPU), Matplotlib >= 3.9.
 - All timing and training benchmarks use deterministic single-thread CPU execution (`torch.set_num_threads(1)`).
+
+## 4. Acknowledgements
+
+We sincerely thank our co-author **Zhongwei Deng** for providing the fleet telemetry data that made this study possible.
+
+The charging-session data used in this work originate from the following publication:
+
+```bibtex
+@article{deng2023prognostics,
+  title={Prognostics of battery capacity based on charging data and data-driven methods for on-road vehicles},
+  author={Deng, Zhongwei and Xu, Le and Liu, Hongao and Hu, Xiaosong and Duan, Zhixuan and Xu, Yu},
+  journal={Applied Energy},
+  volume={339},
+  pages={120954},
+  year={2023},
+  publisher={Elsevier}
+}
+
