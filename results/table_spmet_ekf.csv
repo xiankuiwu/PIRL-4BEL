@@ -1,0 +1,3 @@
+benchmark,pi_mAh,dl_mAh,cc_mAh,pi_reach,win_vs_dl,red_vs_cc
+54-state FVM SPMeT PDE (45 min),28.23712660694496,30.225604010956207,40.96595899846617,100.0,96.875,31.071730536072153
+Noisy EKF BMS Observer (45 min),24.75802867796233,,,96.875,,
