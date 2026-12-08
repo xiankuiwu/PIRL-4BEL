@@ -1,0 +1,49 @@
+{
+  "rc_heat_cmp": {
+    "early_10m_heat_1rc_J": 459.09324100318304,
+    "early_10m_heat_3rc_J": 592.9793222132313,
+    "early_10m_underest_pct": 22.578541307365143,
+    "full_45m_heat_1rc_J": 7095.421194847999,
+    "full_45m_heat_3rc_J": 5427.2761886139215,
+    "full_45m_underest_pct": -30.736320545723082,
+    "peak_pol_power_1rc_W": 3.578455741491234,
+    "peak_pol_power_3rc_W": 2.8815682180115667
+  },
+  "c99_info": {
+    "c_file": "C:\\Users\\wuxiankui\\Desktop\\PRL-4BEL1\\c_firmware\\pidpg_bms.c",
+    "param_floats": 2242,
+    "rodata_bytes": 9036,
+    "stack_ram_bytes": 440,
+    "heap_bytes": 0,
+    "mlp_macs": 2160,
+    "mlp_flops": 4320,
+    "est_cortex_m7_200mhz_us": 47.3
+  },
+  "pack_heterogeneity": {
+    "CC-CV time-matched": {
+      "mean_cell_mAh": 25.342008113861084,
+      "worst_cell_mAh": 31.644289016723633,
+      "min_phi_cold_mV": 3.8019120693206787,
+      "max_T_hot_C": 40.603721618652344,
+      "max_V_V": 4.139218330383301,
+      "reach_pct": 100.0
+    },
+    "Tuned deadline rule": {
+      "mean_cell_mAh": 16.65018081665039,
+      "worst_cell_mAh": 18.88791847229004,
+      "min_phi_cold_mV": 10.37132740020752,
+      "max_T_hot_C": 40.09391403198242,
+      "max_V_V": 4.115758895874023,
+      "reach_pct": 100.0
+    },
+    "PI-DPG (2D)": {
+      "mean_cell_mAh": 15.464802265167236,
+      "worst_cell_mAh": 17.77057456970215,
+      "min_phi_cold_mV": 14.458812713623047,
+      "max_T_hot_C": 37.85482406616211,
+      "max_V_V": 4.122727870941162,
+      "reach_pct": 100.0
+    }
+  },
+  "elapsed_s": 1579.6
+}
