@@ -19,7 +19,7 @@ from pirl_control_and_validation import (
 torch.set_num_threads(1)
 
 ROOT = Path(__file__).resolve().parent
-VEH_PKL = Path(r'C:/Users/wuxiankui/.gemini/antigravity/brain/441cb226-6008-4742-b822-e121ebcac505/scratch/vehicles.pkl')
+VEH_PKL = Path(r'C:/Users/wuxiankui/vehicles.pkl')
 CACHE = ROOT / 'cache'
 RESULT = ROOT / 'results'
 CACHE.mkdir(parents=True, exist_ok=True)
