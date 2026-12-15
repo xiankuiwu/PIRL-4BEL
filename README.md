@@ -2,7 +2,7 @@
 
 **Physics-informed Differentiable Policy Gradient for Life-Extending Fast Charging of Vehicle Lithium-Ion Batteries**
 
-By [Xiankui Wu](https://scholar.google.com.hk/citations?hl=zh-CN&user=S4APvPAAAAAJ), if you use this code, please cite our paper:
+if you use this code, please cite our paper:
 
 ```bibtex
 @article{wu2025ldnet,
