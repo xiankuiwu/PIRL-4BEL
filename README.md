@@ -79,10 +79,10 @@ The charging-session data used in this work originate from the following publica
 
 ## Star History
 
-<a href="https://www.star-history.com/#xiankuiwu/PIRL-4BEL&Date">
+<a href="https://www.star-history.com/?type=date&repos=xiankuiwu%2FPIRL-4BEL">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=xiankuiwu/PIRL-4BEL&type=Date&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=xiankuiwu/PIRL-4BEL&type=Date" />
-   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=xiankuiwu/PIRL-4BEL&type=Date" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=xiankuiwu/PIRL-4BEL&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=xiankuiwu/PIRL-4BEL&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=xiankuiwu/PIRL-4BEL&type=date&legend=top-left" />
  </picture>
 </a>
