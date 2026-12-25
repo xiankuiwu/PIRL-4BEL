@@ -30,12 +30,10 @@ This repository provides a fully reproducible, end-to-end physics-informed polic
 ```text
 PIRL-4BEL/
 ├── PIRL-4BEL.ipynb                    # Main interactive Jupyter Notebook
-├── Plot_All_Figures.ipynb             # Cell-by-cell interactive plotting notebook (Fig. 2-6 & S1-S7)
 ├── SI_Experiments.ipynb               # Supplementary diagnostics notebook
 ├── pirl_twin_and_sim.py               # Stage I: Leak-free twin identification
 ├── pirl_control_and_validation.py     # Stage II-III: PI-DPG, baselines, SPMeT & EKF
 ├── run_full_pipeline.py               # End-to-end master experiment runner
-├── cache/                             # Identified twin parameters, actor weights & trajectories
 └── results/
     ├── table_*.csv
     ├── figures_v2/
